@@ -54,6 +54,8 @@ Get a Booking.com property from its URL, including description, address, star ra
 | `adults` | integer | no | Number of adult guests (default 2). |
 | `checkin` | string | no | Optional check-in date (YYYY-MM-DD) to get room offers and prices. |
 | `checkout` | string | no | Optional checkout date (YYYY-MM-DD). Defaults to one night after check-in. |
+| `children` | integer | no | Number of children (0-10), e.g. 2. Give each child's age in children_ages. |
+| `children_ages` | string | no | Age of each child from 0 to 17, comma-separated (e.g. 6,10). One age per child; prices are for this party. |
 | `currency` | string | no | Three-letter currency code for prices (default USD). |
 | `hotel_url` | string | yes | Full Booking.com hotel URL (e.g. https://www.booking.com/hotel/sg/marina-bay-sands.html). |
 | `location` | string | no | Two-letter country code to fetch the page from (default US). |
@@ -74,228 +76,319 @@ Values are type placeholders from the API's published schema, not real data.
 
 ```json
 {
-  "hotel_id": "280149",
-  "name": "The Savoy",
-  "url": "https://www.booking.com/hotel/gb/the-savoy.html",
+  "hotel_id": "8473698",
+  "name": "Ibis Paris Gare Montparnasse Catalogne",
+  "url": "https://www.booking.com/hotel/fr/ibis-paris-gare-montparnasse-catalogne.html",
   "property_type": "Hotel",
-  "star_rating": 5,
+  "star_rating": 3,
   "brands": [
-    "Fairmont Hotels & Resorts"
+    "ibis"
   ],
-  "description": "Originally opened in 1889, the world-famous Savoy Hotel is located on the banks of the Thames and less than 5 minutes' walk from The British Museum and The Royal Opera House. The hotel was once visited by the likes of Sir Winston Churchill, Frank Sinatra and Katherine Hepburn. Perfectly located in heart of the exciting city of London, The Savoy is only 5 minutes’ walk from Covent Garden, the…",
+  "description": "Ideally set in the 14th arr. District of Paris, Ibis Paris Gare Montparnasse Catalogne is located 1.9 miles from Paris Expo – Porte de Versailles, 2.1 miles from Rodin Museum and 2.5 miles from Orsay Museum. With a bar, the 3-star hotel has air-conditioned rooms with free WiFi, each with a private bathroom. Private parking is available on site. At the hotel, rooms have a closet. The rooms include…",
   "address": {
-    "full": "Strand, Westminster Borough, London, WC2R 0EU, United Kingdom",
-    "short": "Strand, Westminster Borough, London",
-    "city": "London",
-    "postal_code": "WC2R 0EU",
-    "country": "UK",
-    "country_code": "gb"
+    "full": "11 Rue Du Texel, 14th arr., 75014 Paris, France",
+    "short": "11 Rue Du Texel, 14th arr., Paris",
+    "city": "Paris",
+    "postal_code": "75014",
+    "country": "France",
+    "country_code": "fr"
   },
-  "latitude": 51.510298307498935,
-  "longitude": -0.12086033821105956,
+  "latitude": 48.8368205,
+  "longitude": 2.3178964,
   "reviews": {
-    "score": 9.4,
-    "score_word": "Wonderful",
-    "count": 1376,
+    "score": 8.6,
+    "score_word": "Excellent",
+    "count": 5358,
     "subscores": [
       {
         "name": "Staff",
         "key": "hotel_staff",
-        "score": 9.7,
-        "count": 1360
+        "score": 9.2,
+        "count": 5279
       },
       {
         "name": "Facilities",
         "key": "hotel_services",
-        "score": 9.5,
-        "count": 1363
+        "score": 8.4,
+        "count": 5280
       }
     ],
     "featured_reviews": [
       {
-        "review_id": "5346963309",
-        "guest_name": "Marius",
-        "guest_country": "ZA",
-        "score": 9.0,
-        "title": "From the collection at the airport, the drive to the hotel, the reception and rooms are perfect",
-        "positive": "Breakfast very good. Room amenities excellent. Beautiful and very clean carpets, which is normally something hotels struggle with. An amazing bath which easily fit 2 people!",
-        "negative": "Absolutely nothing negative about this hotel.",
-        "date": "2026-09-27",
-        "traveller_type": "young couple",
-        "room_type": "Luxury King Room"
+        "review_id": "5364052869",
+        "guest_name": "Maralgua",
+        "guest_country": "MN",
+        "score": 8.0,
+        "title": "I've enjoyed my stay. It's in my recommendation list now.",
+        "positive": "The room was clean and comfy, loved the breakfast. And I'd like to thank the staff always being able to help, especially Ms Mathilda and the person who worked from 5th to 6th of November.",
+        "negative": "",
+        "date": "2026-11-20",
+        "traveller_type": "solo traveller",
+        "room_type": "Standard Double Room"
       },
       {
-        "review_id": "5292373875",
-        "guest_name": "Cale",
-        "guest_country": "US",
+        "review_id": "5357585116",
+        "guest_name": "Saleh",
+        "guest_country": "SA",
         "score": 10.0,
-        "title": "Quite possibly the best hotel experience we have ever had",
-        "positive": "The staff went out of the way to care for us. Truly exceptional service. And the facilities are amazing. We could have slept in that bed for 20 hours.",
-        "negative": "Nothing—no notes!",
-        "date": "2026-05-27",
+        "title": "Wonderful stay with amazing staff!",
+        "positive": "Wonderful stay! The hotel was clean and comfortable. Special thanks to Mathilde and Chloé for their kindness, professionalism, and amazing hospitality. They made us feel truly welcome. Highly recommended!",
+        "negative": "Nothing, everything was great!",
+        "date": "2026-10-27",
         "traveller_type": "young couple",
-        "room_type": "Superior Queen Room"
+        "room_type": "Superior Queen Room with Balcony"
       }
     ]
   },
   "popular_facilities": [
-    "Indoor swimming pool",
-    "Internet",
-    "Parking",
     "Family rooms",
-    "Spa and wellness center"
+    "Air conditioning",
+    "Parking",
+    "24-hour front desk",
+    "Breakfast in the room"
   ],
   "highlights": [
     {
-      "name": "Wellness",
+      "name": "Good breakfast",
       "details": [
-        "Spa and wellness center",
-        "Massage",
-        "Sauna",
-        "Steam room"
+        "Continental",
+        "American"
       ]
     },
     {
-      "name": "Pet-friendly",
+      "name": "Family friendly",
       "details": [
-        "Pets welcome",
-        "Fees may apply",
-        "Pet basket",
-        "Pet bowls"
+        "Family rooms",
+        "Flat-screen TV",
+        "Air conditioning",
+        "Board games/Puzzles"
       ]
     },
     {
-      "name": "Accessibility",
+      "name": "Parking",
       "details": [
-        "Wheelchair accessible",
-        "Lowered sink",
-        "Raised toilet",
-        "Toilet with grab rails"
+        "Parking garage",
+        "Electric charging",
+        "Accessible"
       ]
     }
   ],
   "photos": [
-    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947653820.jpg?k=a986d17426c51f554d533c2888ac68927caa63190365d0a1267f1492aa79bc0b&o=",
-    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253177.jpg?k=ba4e9cfd87920ca2454b3c646344fc3d6195c8917a07cbf4f29df0bab33da4eb&o=",
-    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253178.jpg?k=d6b23203144ab93db94188993069c9bcb6a81b59e20b407cdb44428c9792b49b&o=",
-    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253183.jpg?k=03d3e5cc391c9868b829984b1684754c3e95eb1083ebce5aae630c60e4f50b2a&o=",
-    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253182.jpg?k=c17621825f99f43a1698dc82ee8e55f508ef159d835348e2705a3132debc35ce&o="
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714093.jpg?k=43a6da5bbfc78cdc7903a696bd546396ebc3e77c986e9a75e94558da9edab4ef&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714100.jpg?k=faecc20986604b44d487c3aceaf4e815088c40c22620227cfa42242f711a9b4c&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714103.jpg?k=9d1ae536cb6f03a8e624139e19f8418cd63b01f0c36813838457dc86e96ba368&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714104.jpg?k=732c5cc10fa1c0dd0f5305ff102bd4d87cc69ac747fde11804fd707d2a80eb55&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714107.jpg?k=e2a1d414df34586cc8abb45f9c360da103fe0f127c1b6206e09187ad0ebe87df&o="
   ],
   "house_rules": {
-    "checkin_from": "3:00 PM",
+    "checkin_from": "4:00 PM",
     "checkin_until": "",
     "checkout_from": "",
     "checkout_until": "12:00 PM",
-    "min_checkin_age": 18,
+    "min_checkin_age": null,
     "pets": "yes",
     "children_allowed": true,
-    "cribs_allowed": true,
-    "extra_beds_allowed": true,
+    "cribs_allowed": false,
+    "extra_beds_allowed": false,
     "accepted_cards": [
       "American Express",
       "Visa",
       "Euro/Mastercard",
-      "Maestro",
       "No creditcards accepted, only cash"
     ]
   },
-  "fine_print": [
-    "Guests are required to show a photo ID and credit card upon check-in. Please note that all Special Requests are subject to availability and additional charges may apply.",
-    "Please inform The Savoy of your expected arrival time in advance. You can use the Special Requests box when booking, or contact the property directly using the contact details in your confirmation.",
-    "Guests under the age of 18 can only check in with a parent or official guardian."
-  ],
+  "fine_print": [],
   "languages_spoken": [
-    "ar",
-    "bg",
-    "cs",
-    "da",
-    "de"
+    "en",
+    "es",
+    "fr",
+    "uk"
   ],
   "meals": [
     {
       "type": "breakfast",
-      "price": "$57.87",
-      "style": [],
+      "price": "€ 13.90",
+      "style": [
+        "Buffet",
+        "Breakfast to go"
+      ],
       "cuisine": [
         "Continental",
-        "Full English/Irish"
+        "American"
       ],
-      "score": 9.5
+      "score": 7.7
     }
   ],
-  "hotel_currency": "GBP",
+  "hotel_currency": "EUR",
   "rooms": [
     {
-      "room_id": "28014918",
-      "name": "One-Bedroom River View Suite",
-      "description": "These large, one-bedroom suites offer unrivaled, panoramic views of the River Thames from both the sitting room and bedroom. Decorated in elegant Edwardian style, the suites offer a separate sitting room, large bedroom with private bathroom, entrance foyer and guest cloakroom. Retaining much of their original character, no two suites are the same. The spacious, luxurious marble bathrooms all…",
-      "size_m2": 80,
+      "room_id": "847369801",
+      "name": "Standard Double Room",
+      "description": "The double room offers air conditioning, soundproof walls, as well as a private bathroom featuring a shower and a hairdryer. The double room features a flat-screen TV, a wardrobe, a carpeted floor and heating. The unit offers 1 bed.",
+      "size_m2": 15,
       "bed_options": [
-        "1 extra large double bed"
+        "1 double bed"
       ],
       "photos": [
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253213.jpg?k=65dca4771168828f3ee30744550bbe818f1bc0144ad3f8fe9c89f062456e12c2&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253136.jpg?k=8bff4d335c0e70da48dfdb0bc573610ee74074f4ad3fd038b21e50b8cc26893f&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253214.jpg?k=3bb7e69af5a923284566480a66314e01d4c0ec97463ebce1f1d5b272f8bbdd82&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253139.jpg?k=c878d50510f822fbf4e5f0aaaa63a2867fc55d97384edf28296da2e5909cf58e&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/694897688.jpg?k=e45ee1f3a91dfbd6a0947bc22b0da92e118b5a1902d095351b8bf1ef6215be57&o="
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714100.jpg?k=faecc20986604b44d487c3aceaf4e815088c40c22620227cfa42242f711a9b4c&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714103.jpg?k=9d1ae536cb6f03a8e624139e19f8418cd63b01f0c36813838457dc86e96ba368&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714104.jpg?k=732c5cc10fa1c0dd0f5305ff102bd4d87cc69ac747fde11804fd707d2a80eb55&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714107.jpg?k=e2a1d414df34586cc8abb45f9c360da103fe0f127c1b6206e09187ad0ebe87df&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714109.jpg?k=17dfaede61e23d275967811021cb30865e1265e2fd8aa0d2d408e17ac4a7f3e9&o="
       ],
       "amenities": [
-        "Safety deposit box",
         "Air conditioning",
-        "Iron",
-        "Ironing facilities",
-        "Heating"
+        "Heating",
+        "Carpeted",
+        "Soundproofing",
+        "Clothes rack"
       ]
     },
     {
-      "room_id": "28014930",
-      "name": "Suite",
-      "description": "This air-conditioned suite is comprised of a flat-screen TV with satellite channels, a private bathroom as well as a terrace with river views. The unit has 2 beds.",
-      "size_m2": 42,
+      "room_id": "847369802",
+      "name": "Superior Queen Room with Balcony",
+      "description": "The double room provides air conditioning, soundproof walls, as well as a private bathroom featuring a shower and a hairdryer. Boasting a balcony, this double room also features a wardrobe, heating and a flat-screen TV. The unit offers 1 bed.",
+      "size_m2": 15,
       "bed_options": [
-        "2 extra large double bed"
+        "1 double bed"
       ],
       "photos": [
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253190.jpg?k=32ac99b167c6e25b5f37f2956f92d18b89fe494391e8c1845e051872319ce6be&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253188.jpg?k=fa4694a6abcc062376c4bcaf974ba059c3f16af63e7a0431c02265b6a6b91acf&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253193.jpg?k=8b3108e3a53721021490c98a32527da01ce8b279059d8a1b9ff2b0a9437f1a57&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253192.jpg?k=c1910dbad87f8e4e1fdbb0187fbdbfdead2fc0656ce9da70ef540c98dd2795fc&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253195.jpg?k=a62b05af268c30277d93c94139417386aa7e96387daa9a94d964a0d8763ac20e&o="
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714107.jpg?k=e2a1d414df34586cc8abb45f9c360da103fe0f127c1b6206e09187ad0ebe87df&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714110.jpg?k=4988cd38852ed83a46f69b83165d4337f8ca06f7143cc7323a909f35bf202aa5&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714111.jpg?k=07a21e86b71ad7de104e03697e3ca05ba717c4e6203a5f225f1f8048c66a50f8&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714116.jpg?k=a051f0aca6526c53244857dde85997db429dd1421c633dc52127b603842f2c16&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714108.jpg?k=77645e6823dfa75a49ac04aef61f9a5e193d0255de48667b270637dc8bd04401&o="
       ],
       "amenities": [
-        "Safety deposit box",
         "Air conditioning",
-        "Iron",
-        "Ironing facilities",
-        "Heating"
+        "Heating",
+        "Soundproofing",
+        "Clothes rack",
+        "Socket near the bed"
       ]
     },
     {
-      "room_id": "28014931",
-      "name": "Suite with River View",
-      "description": "Featuring free toiletries and bathrobes, this suite includes a private bathroom with a bath, a shower and a hairdryer. The air-conditioned suite features a flat-screen TV with satellite channels, a minibar, a tea and coffee maker, a seating area as well as river views.",
-      "size_m2": 45,
+      "room_id": "847369804",
+      "name": "Triple Room with One Double and One Sofa Bed",
+      "description": "The triple room features air conditioning, soundproof walls, as well as a private bathroom boasting a shower and a hairdryer. The triple room offers a wardrobe, a sofa, a carpeted floor, heating, as well as a flat-screen TV. The unit has 2 beds.",
+      "size_m2": 15,
       "bed_options": [
-        "1 extra large double bed, 1 sofa bed"
+        "1 double bed, 1 sofa bed"
       ],
       "photos": [
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253169.jpg?k=0082b7facf4a3f4e036705f87412cbd5c796da161db84675bcd4ef46a6fa9fe5&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253170.jpg?k=5a3c592987c25fd0f10330a3fce2e54f3190be9559a00cf4e64992446c57b47a&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253165.jpg?k=c0859e3c83fb6a20806543558189cfe40bf07bd361b4a2367bcac65f02f1b33b&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/949253171.jpg?k=43efc1469d9fad649a69e37a12bf6e932ed66393701b320e07ca8545fbe87b81&o=",
-        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/694897688.jpg?k=e45ee1f3a91dfbd6a0947bc22b0da92e118b5a1902d095351b8bf1ef6215be57&o="
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714103.jpg?k=9d1ae536cb6f03a8e624139e19f8418cd63b01f0c36813838457dc86e96ba368&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714120.jpg?k=50a15c18e53594880b767936760945afba4846403721b5c636f8b7b6bfc561a4&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714108.jpg?k=77645e6823dfa75a49ac04aef61f9a5e193d0255de48667b270637dc8bd04401&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714122.jpg?k=13a6826a68e82e924b81064dedd885b439505478e77d1d68b75205013bf5c4e0&o=",
+        "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947714119.jpg?k=c4ceabf0b22fd82245dbf0cb8b7f32ce1ddcc92a2bec03b52d9ae28faec42209&o="
       ],
       "amenities": [
-        "Safety deposit box",
         "Air conditioning",
-        "Iron",
-        "Ironing facilities",
-        "Heating"
+        "Heating",
+        "Carpeted",
+        "Soundproofing",
+        "Clothes rack"
       ]
     }
   ],
-  "time_taken": 10.31,
+  "stay": {
+    "checkin": "2027-01-15",
+    "checkout": "2027-01-17",
+    "nights": 2,
+    "sold_out": false,
+    "adults": 2,
+    "children": 2,
+    "children_ages": [
+      6,
+      10
+    ],
+    "rooms": 1
+  },
+  "offers": [
+    {
+      "block_id": "847369803_376291928_2_1_133040906960896",
+      "room_id": "847369803",
+      "room_name": "Standard Family Suite with Two Connecting Rooms",
+      "max_guests": 4,
+      "max_adults": 2,
+      "max_children": 2,
+      "price": {
+        "total": 779.55,
+        "total_formatted": "€ 779.55",
+        "currency": "EUR",
+        "original_total": null,
+        "original_total_formatted": "",
+        "per_night": 389.77
+      },
+      "conditions": [
+        "Guests: Max adults: 2, Max children: 2",
+        "Good breakfast included",
+        "Free cancellation before January 15, 2027",
+        "No prepayment needed – pay at the property"
+      ],
+      "free_cancellation": true,
+      "breakfast_included": true,
+      "no_prepayment": true,
+      "rooms_available": 7,
+      "fits_party": true
+    },
+    {
+      "block_id": "847369801_376291928_1_1_66520453480448",
+      "room_id": "847369801",
+      "room_name": "Standard Double Room",
+      "max_guests": 2,
+      "max_adults": 1,
+      "max_children": 1,
+      "price": {
+        "total": 317.14,
+        "total_formatted": "€ 317.14",
+        "currency": "EUR",
+        "original_total": 373.1,
+        "original_total_formatted": "€ 373.10",
+        "per_night": 158.57
+      },
+      "conditions": [
+        "Guests: Max adults: 1, Max children: 1",
+        "Good breakfast included",
+        "Free cancellation before January 15, 2027",
+        "No prepayment needed – pay at the property"
+      ],
+      "free_cancellation": true,
+      "breakfast_included": true,
+      "no_prepayment": true,
+      "rooms_available": 7,
+      "fits_party": false
+    },
+    {
+      "block_id": "847369805_376291928_1_1_66520453480448",
+      "room_id": "847369805",
+      "room_name": "Standard Room with Two Single Beds",
+      "max_guests": 2,
+      "max_adults": 1,
+      "max_children": 1,
+      "price": {
+        "total": 317.14,
+        "total_formatted": "€ 317.14",
+        "currency": "EUR",
+        "original_total": 373.1,
+        "original_total_formatted": "€ 373.10",
+        "per_night": 158.57
+      },
+      "conditions": [
+        "Guests: Max adults: 1, Max children: 1",
+        "Good breakfast included",
+        "Free cancellation before January 15, 2027",
+        "No prepayment needed – pay at the property"
+      ],
+      "free_cancellation": true,
+      "breakfast_included": true,
+      "no_prepayment": true,
+      "rooms_available": 7,
+      "fits_party": false
+    }
+  ],
+  "lowest_price": 779.55,
+  "time_taken": 2.87,
   "_metadata": {
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
@@ -324,6 +417,8 @@ Search Booking.com for a destination and stay dates and get matching properties 
 | `adults` | integer | no | Number of adult guests (default 2). |
 | `checkin` | string | no | Check-in date (YYYY-MM-DD). Defaults to 14 days from today. |
 | `checkout` | string | no | Checkout date (YYYY-MM-DD). Defaults to one night after check-in; stays up to 30 nights. |
+| `children` | integer | no | Number of children (0-10), e.g. 2. Give each child's age in children_ages. |
+| `children_ages` | string | no | Age of each child from 0 to 17, comma-separated (e.g. 6,10). One age per child; prices are for this party. |
 | `currency` | string | no | Three-letter currency code for prices (default USD). |
 | `limit` | integer | no | Maximum number of properties to return (1-100). Default: `25`. |
 | `location` | string | no | Two-letter country code to search from (default US). |
@@ -346,212 +441,205 @@ Values are type placeholders from the API's published schema, not real data.
 ```json
 {
   "search_parameters": {
-    "query": "Singapore",
-    "checkin": "2026-12-29",
-    "checkout": "2026-12-30",
-    "nights": 1,
+    "query": "Paris",
+    "checkin": "2027-01-15",
+    "checkout": "2027-01-17",
+    "nights": 2,
     "adults": 2,
+    "children": 2,
+    "children_ages": [
+      6,
+      10
+    ],
     "rooms": 1,
-    "currency": "USD",
+    "currency": "EUR",
     "location": "US",
     "limit": 25,
-    "url": "https://www.booking.com/searchresults.html?ss=Singapore&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=USD"
+    "url": "https://www.booking.com/searchresults.html?ss=Paris&checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=2&age=6&age=10&lang=en-us&selected_currency=EUR"
   },
   "destination": {
-    "name": "Singapore",
+    "name": "Paris",
     "breadcrumbs": [
-      "Singapore",
-      "Singapore"
+      "France",
+      "Ile de France",
+      "Paris"
     ],
-    "dest_id": "-73635",
+    "dest_id": "-1456928",
     "dest_type": "CITY"
   },
-  "heading": "Singapore: 425 properties found",
-  "total_results": 425,
+  "heading": "Paris: 3,479 properties found",
+  "total_results": 3479,
   "returned_results": 25,
   "properties": [
     {
-      "position": 4,
-      "hotel_id": "5998811",
-      "name": "The Clan Hotel Singapore by Far East Hospitality",
-      "url": "https://www.booking.com/hotel/sg/the-clan-singapore.html",
+      "position": 1,
+      "hotel_id": "8473698",
+      "name": "Ibis Paris Gare Montparnasse Catalogne",
+      "url": "https://www.booking.com/hotel/fr/ibis-paris-gare-montparnasse-catalogne.html",
       "property_type_id": 204,
-      "star_rating": 5,
-      "review_score": 9.0,
-      "review_score_word": "Wonderful",
-      "review_count": 4950,
-      "secondary_score": {
-        "name": "Location",
-        "score": 9.7
-      },
-      "address": "10 Cross Street",
-      "city": "Singapore",
-      "country_code": "sg",
-      "display_location": "Downtown Singapore, Singapore",
-      "distance_from_center": "0.6 miles from downtown",
-      "public_transport": "Telok Ayer station is within 50 yards",
+      "star_rating": 3,
+      "review_score": 8.6,
+      "review_score_word": "Excellent",
+      "review_count": 5358,
+      "secondary_score": null,
+      "address": "11 Rue Du Texel",
+      "city": "Paris",
+      "country_code": "fr",
+      "display_location": "14th arr., Paris",
+      "distance_from_center": "2.1 miles from downtown",
+      "public_transport": "Pernety station is within 400 yards",
       "beach_distance": "",
-      "latitude": 1.282487,
-      "longitude": 103.849051,
-      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/306215211.jpg?k=a5f7d4ea09586e4963469f17c544a41b8763dab65c76c1b2596e90271a611c3b&o=",
+      "latitude": 48.8368205,
+      "longitude": 2.3178964,
+      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/947714093.jpg?k=43a6da5bbfc78cdc7903a696bd546396ebc3e77c986e9a75e94558da9edab4ef&o=",
       "price": {
-        "total": 225.77,
-        "total_formatted": "$225.77",
-        "per_night": 203.64,
-        "per_night_formatted": "$203.64",
-        "currency": "USD",
-        "original_total": 318.28,
-        "original_total_formatted": "$318.28",
-        "excluded_charges": 21.91,
-        "excluded_charges_formatted": "$21.91",
-        "hotel_currency_total": 293.39,
-        "hotel_currency": "SGD",
-        "discounts": [
-          {
-            "name": "Late Escape Deal",
-            "amount": "$42.97"
-          },
-          {
-            "name": "Genius discount",
-            "amount": "$31.83"
-          }
-        ]
+        "total": 779.55,
+        "total_formatted": "€ 779.55",
+        "per_night": 389.77,
+        "per_night_formatted": "€ 389.77",
+        "currency": "EUR",
+        "original_total": null,
+        "original_total_formatted": "",
+        "excluded_charges": 22.12,
+        "excluded_charges_formatted": "€ 22.12",
+        "hotel_currency_total": null,
+        "hotel_currency": "",
+        "discounts": []
       },
       "rooms": [
-        "Deluxe Room"
+        "Standard Family Suite with Two Connecting Rooms"
       ],
-      "free_cancellation": false,
-      "free_cancellation_until": null,
-      "no_prepayment": false,
-      "meal_plan": "",
+      "free_cancellation": true,
+      "free_cancellation_until": "2027-01-14T23:00:00Z",
+      "no_prepayment": true,
+      "meal_plan": "Breakfast included",
       "availability_message": "",
       "sold_out": false,
-      "badges": [
-        "HFC_ROOFTOP_POOL",
-        "HFC_BEACH_CHAIRS_LOUNGERS",
-        "HFC_ROOMSERVICE"
-      ],
+      "badges": [],
       "preferred_partner": true,
       "sponsored": false
     },
     {
-      "position": 10,
-      "hotel_id": "9027866",
-      "name": "QT Singapore",
-      "url": "https://www.booking.com/hotel/sg/telegraph-singapore.html",
+      "position": 24,
+      "hotel_id": "488614",
+      "name": "Hôtel Océanic - Grands Magasins",
+      "url": "https://www.booking.com/hotel/fr/ha-tel-oca-c-anic.html",
       "property_type_id": 204,
-      "star_rating": 5,
-      "review_score": 9.0,
-      "review_score_word": "Wonderful",
-      "review_count": 1468,
+      "star_rating": 3,
+      "review_score": 8.7,
+      "review_score_word": "Excellent",
+      "review_count": 1405,
       "secondary_score": {
         "name": "Location",
-        "score": 9.7
+        "score": 9.5
       },
-      "address": "35 Robinson Road",
-      "city": "Singapore",
-      "country_code": "sg",
-      "display_location": "Marina Bay, Singapore",
-      "distance_from_center": "0.7 miles from downtown",
-      "public_transport": "Telok Ayer station is within 350 yards",
+      "address": "17 rue de la Pépinière",
+      "city": "Paris",
+      "country_code": "fr",
+      "display_location": "8th arr., Paris",
+      "distance_from_center": "1.8 miles from downtown",
+      "public_transport": "Saint-Augustin station is within 200 yards",
       "beach_distance": "",
-      "latitude": 1.279973,
-      "longitude": 103.849728,
-      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/601170671.jpg?k=efd4d5bc94d94251470451875978709dbea7da7ea6e7aa5ef5df1a7e59d8423c&o=",
+      "latitude": 48.875037124415954,
+      "longitude": 2.3223651945590973,
+      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/776427373.jpg?k=fb8f3fdbbbbd65de37330f67106a027fda3b4c962d6a6ece6c924fda4419b060&o=",
       "price": {
-        "total": 366.95,
-        "total_formatted": "$366.95",
-        "per_night": 333.59,
-        "per_night_formatted": "$333.59",
-        "currency": "USD",
-        "original_total": 431.7,
-        "original_total_formatted": "$431.70",
-        "excluded_charges": 33.03,
-        "excluded_charges_formatted": "$33.03",
-        "hotel_currency_total": 476.85,
-        "hotel_currency": "SGD",
+        "total": 483.73,
+        "total_formatted": "€ 483.73",
+        "per_night": 241.87,
+        "per_night_formatted": "€ 241.87",
+        "currency": "EUR",
+        "original_total": 569.09,
+        "original_total_formatted": "€ 569.09",
+        "excluded_charges": 70.49,
+        "excluded_charges_formatted": "€ 70.49",
+        "hotel_currency_total": null,
+        "hotel_currency": "",
         "discounts": [
           {
             "name": "Bonus savings",
-            "amount": "$64.76"
+            "amount": "€ 85.36"
           }
         ]
       },
       "rooms": [
-        "QT King"
+        "Superior Room"
       ],
       "free_cancellation": true,
-      "free_cancellation_until": "2026-12-27T16:00:00Z",
-      "no_prepayment": false,
+      "free_cancellation_until": "2027-01-12T23:00:00Z",
+      "no_prepayment": true,
       "meal_plan": "",
       "availability_message": "",
       "sold_out": false,
       "badges": [
-        "HFC_ROOFTOP_POOL",
-        "HFC_BEACH_CHAIRS_LOUNGERS",
-        "HFC_ROOMSERVICE",
-        "HFC_AIRPORT_SHUTTLE"
+        "HFC_FAMILY_ROOMS",
+        "HFC_AIRCONDITIONING",
+        "HFC_TWENTY_FOUR_HOUR_FRONT_DESK",
+        "HFC_BREAKFAST_IN_THE_ROOM"
       ],
       "preferred_partner": true,
       "sponsored": false
     },
     {
       "position": 25,
-      "hotel_id": "571241",
-      "name": "Holiday Inn Express Singapore Orchard Road by IHG",
-      "url": "https://www.booking.com/hotel/sg/holiday-inn-express-singapore-orchard-road.html",
+      "hotel_id": "54487",
+      "name": "Hotel De Suede Saint Germain",
+      "url": "https://www.booking.com/hotel/fr/de-suede-saint-germain.html",
       "property_type_id": 204,
       "star_rating": 4,
-      "review_score": 8.4,
+      "review_score": 8.3,
       "review_score_word": "Very Good",
-      "review_count": 1570,
-      "secondary_score": {
-        "name": "Location",
-        "score": 9.5
-      },
-      "address": "20 Bideford Road",
-      "city": "Singapore",
-      "country_code": "sg",
-      "display_location": "Orchard, Singapore",
-      "distance_from_center": "1.4 miles from downtown",
-      "public_transport": "Somerset station is within 450 yards",
+      "review_count": 1453,
+      "secondary_score": null,
+      "address": "31 Rue Vaneau",
+      "city": "Paris",
+      "country_code": "fr",
+      "display_location": "7th arr., Paris",
+      "distance_from_center": "1.5 miles from downtown",
+      "public_transport": "Saint-François-Xavier station is within 450 yards",
       "beach_distance": "",
-      "latitude": 1.3034465008724745,
-      "longitude": 103.83671700954437,
-      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/632017226.jpg?k=198413e3bebc81558f61ade54c8c7be2873a6fd63bad5a73a6aeec27999ea87d&o=",
+      "latitude": 48.85256849460968,
+      "longitude": 2.3191170394420624,
+      "main_photo": "https://cf.bstatic.com/xdata/images/hotel/square600/171315993.jpg?k=c9a0ef91d2120ef84b4aa94fa4f165f5f5d13de679702c31741fccd1c3f00ed6&o=",
       "price": {
-        "total": 183.86,
-        "total_formatted": "$183.86",
-        "per_night": 167.14,
-        "per_night_formatted": "$167.14",
-        "currency": "USD",
-        "original_total": null,
-        "original_total_formatted": "",
-        "excluded_charges": 16.55,
-        "excluded_charges_formatted": "$16.55",
-        "hotel_currency_total": 238.92,
-        "hotel_currency": "SGD",
-        "discounts": []
+        "total": 650.91,
+        "total_formatted": "€ 650.91",
+        "per_night": 325.45,
+        "per_night_formatted": "€ 325.45",
+        "currency": "EUR",
+        "original_total": 813.64,
+        "original_total_formatted": "€ 813.64",
+        "excluded_charges": 98.89,
+        "excluded_charges_formatted": "€ 98.89",
+        "hotel_currency_total": null,
+        "hotel_currency": "",
+        "discounts": [
+          {
+            "name": "Early 2027 Deal",
+            "amount": "€ 162.73"
+          }
+        ]
       },
       "rooms": [
-        "Standard Queen Room - Free Breakfast"
+        "Quadruple Room"
       ],
-      "free_cancellation": false,
-      "free_cancellation_until": null,
+      "free_cancellation": true,
+      "free_cancellation_until": "2027-01-12T23:00:00Z",
       "no_prepayment": false,
-      "meal_plan": "Breakfast included",
-      "availability_message": "We have 6 left at this price",
+      "meal_plan": "",
+      "availability_message": "",
       "sold_out": false,
       "badges": [
-        "HFC_LUGGAGE_STORAGE",
-        "HFC_GARDEN",
-        "HFC_TWENTY_FOUR_HOUR_FRONT_DESK"
+        "HFC_FAMILY_ROOMS",
+        "HFC_AIRCONDITIONING",
+        "HFC_TWENTY_FOUR_HOUR_FRONT_DESK",
+        "HFC_BREAKFAST_IN_THE_ROOM"
       ],
       "preferred_partner": true,
       "sponsored": false
     }
   ],
-  "time_taken": 11.08,
+  "time_taken": 3.28,
   "_metadata": {
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
