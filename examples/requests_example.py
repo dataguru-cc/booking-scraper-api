@@ -2,7 +2,7 @@
 
 Runs DataGuru's Booking.com APIs and prints the JSON they return:
   - Booking.com Hotel Details: $0.0022 per successful request ($2.20 per 1,000)
-  - Booking.com Hotel Search: $0.0012 per successful request ($1.20 per 1,000)
+  - Booking.com Hotel Search: $0.012 per request ($12.00 per 1,000)
 
 Setup:
     pip install -r requirements.txt
