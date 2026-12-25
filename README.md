@@ -2,14 +2,14 @@
 
 Scrape Booking.com with a JSON API. This repo has working Python examples for DataGuru's Booking.com scraper APIs: Booking.com Hotel Details and Booking.com Hotel Search.
 
-[DataGuru](https://dataguru.cc) runs the scraping, proxies, retries and parsing, and returns clean JSON. You pay only for successful requests, from $0.0022 per request, out of a prepaid balance: no subscription. New accounts get $1.00 of free credit.
+[DataGuru](https://dataguru.cc) runs the scraping, proxies, retries and parsing, and returns clean JSON. You pay only for successful requests, from $0.0008 per request, out of a prepaid balance: no subscription. New accounts get $1.00 of free credit.
 
 ## Booking.com APIs
 
 | API | What it returns | Price | Page |
 | --- | --- | --- | --- |
-| [Booking.com Hotel Details](#booking-com-hotel-details) | Get a Booking.com property from its URL, including description, address, star rating, review scores and featured reviews, facilities, house rules, photos, room types and, for given dates, the available offers with prices. | $0.0022 | [https://dataguru.cc/apis/booking-hotel-details/](https://dataguru.cc/apis/booking-hotel-details/) |
-| [Booking.com Hotel Search](#booking-com-hotel-search) | Search Booking.com for a destination and stay dates and get matching properties with prices for the stay, review scores, star ratings, locations, photos, room types and cancellation terms. | $0.012 | [https://dataguru.cc/apis/booking-hotel-search/](https://dataguru.cc/apis/booking-hotel-search/) |
+| [Booking.com Hotel Details](#booking-com-hotel-details) | Get a Booking.com property from its URL, including description, address, star rating, review scores and featured reviews, facilities, house rules, photos, room types and, for given dates, the available offers with prices. | $0.0008 | [https://dataguru.cc/apis/booking-hotel-details/](https://dataguru.cc/apis/booking-hotel-details/) |
+| [Booking.com Hotel Search](#booking-com-hotel-search) | Search Booking.com for a destination and stay dates and get matching properties with prices for the stay, review scores, star ratings, locations, photos, room types and cancellation terms. | $0.0029 | [https://dataguru.cc/apis/booking-hotel-search/](https://dataguru.cc/apis/booking-hotel-search/) |
 
 ## Quick start
 
@@ -44,7 +44,7 @@ All requests use the header `Authorization: Api-Key YOUR_API_KEY`. Errors return
 Get a Booking.com property from its URL, including description, address, star rating, review scores and featured reviews, facilities, house rules, photos, room types and, for given dates, the available offers with prices.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/booking/hotels/details`
-- Price: $0.0022 per successful request ($2.20 per 1,000)
+- Price: $0.0008 per successful request ($0.80 per 1,000)
 - Rate limit: 60 requests/minute
 - Page and live playground: https://dataguru.cc/apis/booking-hotel-details/
 - Documentation: https://dataguru.cc/documentation/booking-hotel-details/
@@ -407,7 +407,7 @@ Values are type placeholders from the API's published schema, not real data.
 Search Booking.com for a destination and stay dates and get matching properties with prices for the stay, review scores, star ratings, locations, photos, room types and cancellation terms.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/booking/hotels/search`
-- Price: $0.012 per request ($12.00 per 1,000)
+- Price: $0.0029 per request ($2.90 per 1,000)
 - Rate limit: 60 requests/minute
 - Page and live playground: https://dataguru.cc/apis/booking-hotel-search/
 - Documentation: https://dataguru.cc/documentation/booking-hotel-search/
