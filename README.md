@@ -45,7 +45,7 @@ Get a Booking.com property from its URL, including description, address, star ra
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/booking/hotels/details`
 - Price: $0.0008 per successful request ($0.80 per 1,000)
-- Rate limit: 60 requests/minute
+- Rate limit: 100 requests/minute
 - Page and live playground: https://dataguru.cc/apis/booking-hotel-details/
 - Documentation: https://dataguru.cc/documentation/booking-hotel-details/
 
@@ -408,7 +408,7 @@ Search Booking.com for a destination and stay dates and get matching properties 
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/booking/hotels/search`
 - Price: $0.0029 per request ($2.90 per 1,000)
-- Rate limit: 60 requests/minute
+- Rate limit: 100 requests/minute
 - Page and live playground: https://dataguru.cc/apis/booking-hotel-search/
 - Documentation: https://dataguru.cc/documentation/booking-hotel-search/
 
